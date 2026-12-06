@@ -21,7 +21,8 @@ jobs:
 
       - name: Download PS5 Payload SDK
         run: |
-          SDK_URL=$(curl -s https://github.com | jq -r '.assets[] | select(.name | endswith(".tar.gz")) | .browser_download_url' | head -n 1)
+          SDK_URL=$(curl -sL https://github.com | jq -r '.assets[] | select(.name | endswith(".tar.gz")) | .browser_download_url' | head -n 1)
+          echo "Downloading SDK from: $SDK_URL"
           wget -O ps5-payload-sdk.tar.gz "$SDK_URL"
           sudo mkdir -p /opt/ps5-payload-sdk
           sudo tar -xzf ps5-payload-sdk.tar.gz -C /opt/ps5-payload-sdk --strip-components=1
