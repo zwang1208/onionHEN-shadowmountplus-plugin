@@ -17,13 +17,13 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y bash clang-18 lld-18 wget git cmake ninja-build python3 python3-pyelftools curl jq
+          sudo apt-get install -y bash clang-18 lld-18 wget git cmake ninja-build python3 python3-pyelftools
 
-      - name: Download PS5 Payload SDK
+      - name: Download PS5 Payload SDK via GitHub CLI
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          SDK_URL=$(curl -sL https://github.com | jq -r '.assets[] | select(.name | endswith(".tar.gz")) | .browser_download_url' | head -n 1)
-          echo "Downloading SDK from: $SDK_URL"
-          wget -O ps5-payload-sdk.tar.gz "$SDK_URL"
+          gh release download -R ps5-payload-dev/sdk -p "*.tar.gz" -O ps5-payload-sdk.tar.gz
           sudo mkdir -p /opt/ps5-payload-sdk
           sudo tar -xzf ps5-payload-sdk.tar.gz -C /opt/ps5-payload-sdk --strip-components=1
 
